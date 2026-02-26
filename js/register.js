@@ -1,0 +1,6 @@
+var userName=document.getElementById("userName");var userEmail=document.getElementById("userEmail");var userPass=document.getElementById("userPass");var userRePass=document.getElementById("userRePass");var userPhone=document.getElementById("userPhone");var register=document.getElementById("btnReg");async function Register(){var data={name:userName.value,email:userEmail.value,password:userPass.value,rePassword:userRePass.value,phone:userPhone.value}
+var res=await fetch(`https://ecommerce.routemisr.com/api/v1/auth/signup`,{method:"POST",headers:{"Content-Type":"Application/json"},body:JSON.stringify(data)});var finRes=await res.json();if(finRes.message=="success"){toastr.success("Registeration Successfully done!")
+setTimeout(function(){window.location.href=`login.html`},4000)}
+console.log(finRes)}
+register.onclick=function(e){Register();e.preventDefault()}
+toastr.options={"closeButton":!1,"debug":!1,"newestOnTop":!1,"progressBar":!1,"positionClass":"toast-top-right","preventDuplicates":!1,"onclick":null,"showDuration":"300","hideDuration":"1000","timeOut":"5000","extendedTimeOut":"1000","showEasing":"swing","hideEasing":"linear","showMethod":"fadeIn","hideMethod":"fadeOut"}
